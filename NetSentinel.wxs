@@ -1,0 +1,76 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+
+
+
+  <Package Name="NetSentinel"
+           Version="$(var.NetSentinelVersion)"
+           Manufacturer="AyushSofts"
+           UpgradeCode="CB2B4A40-523F-428A-9F5D-73C961D416F8"
+           Language="1033"
+           Codepage="1252"
+           Scope="perMachine"
+           InstallerVersion="500">
+
+    <SummaryInformation Description="NetSentinel $(var.NetSentinelVersion) — WiFi threat monitor and network performance suite"
+                        Keywords="NetSentinel;AyushSofts;network;security" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of NetSentinel is already installed." />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="AppIcon" SourceFile="..\src\NetSentinel\Assets\netsentinel.ico" />
+
+    <WixVariable Id="WixUIBannerBmp" Value="branding\banner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="branding\dialog.bmp" />
+    <WixVariable Id="WixUILicenseRtf" Value="license.rtf" />
+
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPHELPLINK" Value="https://ayushsofts.example/help" />
+    <Property Id="ARPREADME" Value="https://ayushsofts.example/net-sentinel" />
+    <Property Id="ARPURLINFOABOUT" Value="https://ayushsofts.example" />
+    <Property Id="ARPCOMMENTS" Value="WiFi network threat monitor, hop tracer and speed suite. Powered by @AyushSofts." />
+    <Property Id="ARPCONTACT" Value="support@ayushsofts.example" />
+    <Property Id="ARPFOLDER" Value="NetSentinel" />
+
+    <Feature Id="NetSentinelFeature" Title="NetSentinel" Level="1"
+             ConfigurableDirectory="INSTALLFOLDER" AllowAdvertise="no" Display="expand">
+      <ComponentGroupRef Id="AppPayload" />
+      <ComponentRef Id="StartMenuShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+  </Package>
+
+  <Fragment>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="NetSentinelMenuFolder" Name="NetSentinel">
+        <Component Id="StartMenuShortcut" Guid="{5C1E7A2B-3D94-4F0A-8B6E-21C7D0A9F345}">
+          <Shortcut Id="StartMenuAppShortcut" Name="NetSentinel"
+                    Description="WiFi network threat monitor and network performance suite"
+                    Target="[INSTALLFOLDER]NetSentinel.exe"
+                    WorkingDirectory="INSTALLFOLDER"
+                    Icon="AppIcon" />
+          <RegistryValue Root="HKCU" Key="Software\AyushSofts\NetSentinel"
+                         Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+          <RemoveFolder Id="RemoveNetSentinelMenuFolder" Directory="NetSentinelMenuFolder" On="uninstall" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="{7A2D4F19-6B38-4E5C-9D07-48AF2C61B903}">
+        <Shortcut Id="DesktopAppShortcut" Name="NetSentinel"
+                  Description="WiFi network threat monitor and network performance suite"
+                  Target="[INSTALLFOLDER]NetSentinel.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\AyushSofts\NetSentinel"
+                       Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+  </Fragment>
+
+</Wix>

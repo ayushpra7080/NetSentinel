@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NetSentinel/NetSentinel.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NetSentinel.Tests/NetSentinel.Tests.csproj" />
+  </Folder>
+</Solution>

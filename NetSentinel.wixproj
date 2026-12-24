@@ -1,0 +1,16 @@
+<Project Sdk="WixToolset.Sdk/4.0.5">
+
+  <PropertyGroup>
+    <OutputName>NetSentinel-1.0.3-x64</OutputName>
+    <OutputType>Package</OutputType>
+    <Platform>x64</Platform>
+    <NetSentinelVersion Condition="'$(NetSentinelVersion)' == ''">1.0.3</NetSentinelVersion>
+    <DefineConstants>NetSentinelVersion=$(NetSentinelVersion);PublishDir=$(MSBuildThisFileDirectory)..\publish</DefineConstants>
+    <CabinetCompression>high</CabinetCompression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="4.0.5" />
+  </ItemGroup>
+
+</Project>

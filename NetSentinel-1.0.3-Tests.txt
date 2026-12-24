@@ -1,0 +1,48 @@
+PASS Unknown label uses real address
+PASS Different resolver still detected
+PASS Inline resolver address
+PASS Answer section excluded
+PASS Invalid address excluded
+PASS Failed lookup inconclusive
+PASS Unmatched address family inconclusive
+PASS IPv6 normalization
+PASS Local resolver supported
+PASS Listener ports grouped, loopback excluded
+PASS Wildcard listeners alone cost zero points
+PASS Separate PIDs, local and private sessions excluded
+PASS Threshold retained even for a familiar service name
+PASS High connection count has one low-severity penalty
+PASS Offline scan has no score
+PASS Cancellation has no score
+PASS Read failure logged without score
+PASS Mesh access point is informational
+PASS Critical penalty
+PASS Score lower bound
+PASS Settings round trip
+PASS Same gateway IP on another SSID
+PASS Disabled gateway notifications
+PASS Changed gateway detected
+PASS Repeated alert suppressed
+PASS Two peers, same title, both delivered
+PASS Repeated observation is silent
+PASS Muted observations are not replayed
+PASS Trusted, local, group, invalid and off-subnet rows excluded
+PASS Discovery shares normalized watcher history
+PASS Discovery alerts on a new device
+PASS Device history survives a disk reload
+PASS Concurrent discovery records one first sighting
+PASS Real settings file survives restart
+PASS Successful audit retains muted finding and score
+PASS Disconnect during audit invalidates score
+PASS Watcher pause, resume, interval bound and cancellation
+PASS Audits learn separate profiles sharing a gateway IP
+PASS Changed gateway never overwrites baseline
+PASS History capacity and oldest eviction
+PASS Only displayed alerts marked read
+PASS Settings control enables alerts without restarting telemetry
+PASS Settings control persists disabled alerts
+PASS Both WPF views clear a previous score on disconnect
+PASS History includes more than the last three toasts
+PASS Disabled switch suppresses the next device
+UI badge 2 toasts 1 unread 2 enabled True
+PASS Background alert reaches shell toast and unread count
